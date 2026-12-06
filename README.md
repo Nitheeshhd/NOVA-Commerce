@@ -2,6 +2,10 @@
 
 Full-stack e-commerce storefront, shopping cart, product details, order processing, user authentication, and live analytics dashboard.
 
+## Live Demo
+
+[nova-commerce-jz8c.onrender.com](https://nova-commerce-jz8c.onrender.com)
+
 ## Tech Stack
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES Modules)
 - **Backend**: Node.js + Express.js
