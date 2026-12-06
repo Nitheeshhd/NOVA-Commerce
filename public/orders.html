@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders & Tracking — NOVA Commerce</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="surface-card reveal" style="margin-bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+      <div>
+        <span class="hero-eyebrow" style="margin-bottom:4px;">Order Processing &amp; Fulfillment</span>
+        <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;">Orders &amp; Live Tracking</h1>
+      </div>
+      <form id="track-lookup-form" style="display:flex;gap:8px;align-items:center;">
+        <input id="track-input" placeholder="Lookup order (e.g. #NC-1042)" style="height:42px;border-radius:999px;border:1px solid var(--cream-300);background:var(--cream-50);padding:0 16px;font-size:13.5px;min-width:230px;" />
+        <button type="submit" class="btn-lime" style="height:42px;">Track Order</button>
+      </form>
+    </div>
+
+    <div id="orders-root" class="reveal delay-1" style="display:flex;flex-direction:column;gap:18px;"></div>
+  </div>
+  <script type="module" src="/js/orders.js"></script>
+</body>
+</html>

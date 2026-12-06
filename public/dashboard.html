@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Dashboard — NOVA Commerce</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;" class="reveal">
+      <div>
+        <span class="hero-eyebrow" style="margin-bottom:4px;">NOVA Commerce Intelligence</span>
+        <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:38px;font-weight:400;">Executive Store Dashboard</h1>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button type="button" class="btn-ghost" id="dash-refresh-btn">↻ Refresh Live Data</button>
+        <button type="button" class="btn-lime" id="dash-add-product-btn">+ Add New Product</button>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards (Image 2 Inspired) -->
+    <section class="kpi-grid reveal delay-1" id="kpi-grid"></section>
+
+    <!-- Sales Overview + Traffic/Category Donut -->
+    <section class="dashboard-charts-grid reveal delay-2">
+      <div class="sales-overview-card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Sales Overview</h2>
+            <span style="font-size:12px;color:rgba(252,251,248,0.62);">Live monthly order revenue from SQLite</span>
+          </div>
+          <span style="padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.1);font-size:12px;font-weight:600;">2026 Live Series</span>
+        </div>
+        <div id="sales-chart-container" style="position:relative;height:230px;"></div>
+      </div>
+
+      <div class="surface-card">
+        <div class="card-head">
+          <h2 class="card-title">Category Revenue Mix</h2>
+          <span style="font-size:12px;color:var(--ink-500);">Live share</span>
+        </div>
+        <div class="traffic-wrap" id="category-donut-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Top Products -->
+    <section class="surface-card reveal delay-3" style="margin-bottom:22px;">
+      <div class="card-head">
+        <h2 class="card-title">Top Performing Pieces</h2>
+        <a href="/index.html" style="font-size:13px;font-weight:700;color:var(--olive-800);">View Storefront →</a>
+      </div>
+      <div class="products-grid" id="top-products-grid"></div>
+    </section>
+
+    <!-- Recent Orders & Admin Fulfillment Controls -->
+    <section class="surface-card reveal delay-4">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Recent Orders &amp; Fulfillment</h2>
+          <span style="font-size:12px;color:var(--ink-500);" id="admin-hint-line">Real-time database order stream</span>
+        </div>
+        <a href="/orders.html" style="font-size:13px;font-weight:700;color:var(--olive-800);">Order Lookup →</a>
+      </div>
+      <div class="data-table-wrap">
+        <table class="nova-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recent-orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add Product Modal (Admin) -->
+  <div class="modal-overlay" id="add-product-modal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:30px;font-weight:400;">Add Catalog Piece</h2>
+        <button type="button" class="btn-ghost" style="width:36px;height:36px;padding:0" id="add-prod-close">✕</button>
+      </div>
+      <form id="add-product-form" class="form-grid">
+        <div class="field full">
+          <label for="np-name">Product Name</label>
+          <input id="np-name" required placeholder="e.g. Atelier Travertine Coffee Table" />
+        </div>
+        <div class="field full">
+          <label for="np-subtitle">Short Subtitle</label>
+          <input id="np-subtitle" required placeholder="Honed cream limestone slab on recessed oak plinth" />
+        </div>
+        <div class="field">
+          <label for="np-category">Category</label>
+          <select id="np-category">
+            <option value="Seating">Seating</option>
+            <option value="Lighting">Lighting</option>
+            <option value="Ceramics">Ceramics</option>
+            <option value="Tables">Tables</option>
+            <option value="Textiles">Textiles</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="np-price">Price ($)</label>
+          <input id="np-price" type="number" step="0.01" min="1" required placeholder="420" />
+        </div>
+        <div class="field">
+          <label for="np-stock">Initial Stock</label>
+          <input id="np-stock" type="number" min="1" value="20" required />
+        </div>
+        <div class="field">
+          <label for="np-image">Studio Image Asset</label>
+          <select id="np-image">
+            <option value="/images/oak-table.jpg">Fluted Oak Table</option>
+            <option value="/images/boucle-chair.jpg">Boucle Lounge Chair</option>
+            <option value="/images/ceramic-vase.jpg">Ceramic Stoneware Vase</option>
+            <option value="/images/linen-lamp.jpg">Travertine Linen Lamp</option>
+            <option value="/images/mushroom-lamp.jpg">Olive Dome Lamp</option>
+            <option value="/images/olive-throw.jpg">Merino Olive Throw</option>
+          </select>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn-lime" style="width:100%;height:46px;">Publish to Storefront</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

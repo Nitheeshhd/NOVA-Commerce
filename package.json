@@ -1,0 +1,17 @@
+{
+  "name": "nova-commerce",
+  "version": "1.0.0",
+  "description": "NOVA Commerce — Curated Modern Living E-Commerce Store & Executive Dashboard",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

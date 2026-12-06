@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA Commerce — Curated Modern Living</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="store-split-layout" id="store-layout">
+      <div>
+        <!-- Hero Banner -->
+        <section class="hero-banner reveal">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Curated Living · Autumn / Winter Collection</span>
+            <h1 class="hero-title">Modern Furniture for <em>Every Space</em></h1>
+            <p class="hero-subtitle">
+              Timeless sculptural seating, honed travertine lighting, and small-batch stoneware thoughtfully curated for serene modern living.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn-lime">Shop the Collection →</a>
+              <a href="/dashboard.html" class="btn-ghost">Open Executive Dashboard</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="/images/hero-living.jpg" alt="NOVA Commerce sunlit modern living space" />
+            <div class="hero-float-card">
+              <div style="width:42px;height:42px;border-radius:10px;overflow:hidden;flex-shrink:0;">
+                <img src="/images/boucle-chair.jpg" alt="Solis Boucle" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+              <div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--ink-900);">Solis Boucle Chair</div>
+                <div style="font-size:11.5px;color:var(--ink-500);">★ 4.9 · 248 curated homes</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category & Sort Toolbar -->
+        <section id="catalog" class="toolbar-row reveal delay-1">
+          <div class="category-pills" id="category-pills"></div>
+          <div class="toolbar-controls">
+            <select id="sort-select" class="select-pill" aria-label="Sort products">
+              <option value="featured">Featured Curated</option>
+              <option value="bestselling">Bestselling</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+            <button type="button" class="btn-ghost" id="toggle-split-cart" style="height:38px;font-size:12.5px;">
+              Split Bag View
+            </button>
+          </div>
+        </section>
+
+        <!-- Product Catalog Grid -->
+        <section class="products-grid" id="products-grid"></section>
+      </div>
+
+      <!-- Optional Pinned Split-Screen Bag (Image 3 POS/Storefront Inspiration) -->
+      <aside class="pinned-cart-card" id="pinned-cart-panel" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cream-200);">
+          <div>
+            <h3 style="margin:0;font-size:16px;font-weight:800;">Detail Transaction</h3>
+            <span style="font-size:11.5px;color:var(--ink-500)" id="pinned-count-label">0 pieces</span>
+          </div>
+          <button type="button" class="btn-ghost" style="height:30px;padding:0 10px;font-size:11.5px;" id="pinned-reset-btn">Reset Order</button>
+        </div>
+
+        <div id="pinned-cart-items" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;max-height:340px;"></div>
+
+        <div style="border-top:1px solid var(--cream-200);padding-top:12px;">
+          <div class="promo-row">
+            <input type="text" id="pinned-promo-input" placeholder="Promo (NOVA10)" />
+            <button type="button" class="btn-lime" style="height:38px;padding:0 14px;font-size:12px;" id="pinned-promo-btn">Apply</button>
+          </div>
+          <div class="summary-lines" id="pinned-summary-lines"></div>
+          <button type="button" class="btn-lime" style="width:100%;height:44px;" id="pinned-checkout-btn">
+            Continue to Checkout →
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="/js/store.js"></script>
+</body>
+</html>
